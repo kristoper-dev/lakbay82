@@ -2,42 +2,180 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lakbay 82</title>
-<style>
-:root{--ink:#13294B;--muted:#4A5568;--teal:#0B7C84;--mango:#FFC72C;--sand:#FFF4D6;--card:#FFFCF3;--line:#FFE1A1}
-*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{background:var(--teal);color:#fff;padding:36px 20px;border-bottom:8px solid var(--mango)}
-header div,main{max-width:720px;margin:0 auto}h1{margin:0;font-size:32px;line-height:1.2}header p{margin:8px 0 0}
-main{padding:12px 20px 48px}section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 22px 16px;margin:20px 0}
-h2{font-size:22px;margin:16px 0 4px}h3{font-size:18px;margin:18px 0 2px}a{color:var(--teal)}header a{color:#fff}.muted{color:var(--muted);font-size:15px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lakbay 82: map your 82 Philippine provinces</title>
+<meta name="description" content="How many of the 82 provinces of the Philippines have you been to? Color your map, collect stamps and keep your kwento. Coming soon to iPhone and Android.">
+<meta name="theme-color" content="#8FE0DC">
+<link rel="canonical" href="https://kristoper-dev.github.io/lakbay82/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How many of the 82 have you been to?">
+<meta property="og:description" content="Lakbay 82 is your own map of the Philippines. Coming soon to iPhone and Android.">
+<meta property="og:url" content="https://kristoper-dev.github.io/lakbay82/">
+<meta property="og:image" content="https://kristoper-dev.github.io/lakbay82/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/lilita_one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header><div><h1>Lakbay 82</h1><p>Your map of the 82 provinces of the Philippines</p></div></header>
+<a class="skip" href="#map" data-fil="Laktawan papunta sa mapa">Skip to the map</a>
+
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="38" height="38">Lakbay 82</a>
+  <span class="links">
+    <a href="#map" data-fil="Mapa">Map</a>
+    <a href="#app" data-fil="Ang app">The app</a>
+    <a href="#help" data-fil="Tulong">Help</a>
+  </span>
+  <span class="lang" role="group" aria-label="Language / Wika">
+    <button type="button" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-fil" aria-pressed="false">FIL</button>
+  </span>
+</nav>
+
 <main>
-<section>
-<h2>Contact</h2>
-<p>Questions, problems or a wrong fact about your province? Write to <a href="mailto:kristoper.dev@gmail.com">kristoper.dev@gmail.com</a>, in English or Filipino.</p>
+<header class="hero" id="top">
+  <div class="layer" data-d=".72" data-m="-6"><svg class="sun" id="hero-sun" viewBox="-104 -104 208 208" aria-hidden="true"></svg></div>
+  <div class="layer clouds" data-d=".6" data-m="10" aria-hidden="true"></div>
+  <div class="layer copy" data-d=".5">
+    <div class="wrap">
+      <h1 data-fil="Ilan na sa 82 ang napuntahan mo?">How many of the 82 have you been to?</h1>
+      <p class="lead" data-fil="Ang Lakbay 82 ay sarili mong mapa ng Pilipinas. Markahan ang bawat probinsyang napuntahan mo at panoorin itong magkakulay.">Lakbay 82 is your own map of the Philippines. Mark every province you have been to and watch it fill with color.</p>
+      <p class="acts"><a class="btn" href="#map" data-fil="Kulayan ang mapa">Color the map</a> <span class="soon" data-fil="Malapit na sa iPhone at Android">Coming soon to iPhone and Android</span></p>
+    </div>
+  </div>
+  <div class="layer range" data-range="0" data-d=".42" data-m="8" aria-hidden="true"></div>
+  <div class="layer range" data-range="1" data-d=".26" data-m="16" aria-hidden="true"></div>
+  <div class="layer range" data-range="2" data-d=".1" data-m="28" aria-hidden="true"></div>
+  <div class="sea" aria-hidden="true"><i class="wave w1"></i><svg class="boat" viewBox="0 0 120 70"><path d="M60 4v46" stroke="#13294B" stroke-width="3"/><path d="M63 6c24 8 32 24 32 40H63z" fill="#D7263D"/><path d="M57 14C42 22 34 34 32 46h25z" fill="#FFC72C"/><path d="M12 50h96l-14 13H26z" fill="#FFFCF3"/><path d="M14.500 52.500h91l-3 3h-85z" fill="#2D6CDF"/><path d="M2 64h116" stroke="#A9743F" stroke-width="4" stroke-linecap="round"/></svg><i class="wave w2"></i></div>
+  <svg class="bunting" aria-hidden="true"></svg>
+</header>
+
+<section class="map" id="map">
+  <div class="wrap grid">
+    <div class="side">
+      <h2 data-fil="Subukan: i-tap ang mga napuntahan mo">Try it: tap where you have been</h2>
+      <p data-fil="Pumili kung gaano kalalim ang pagbisita, tapos mag-tap ng probinsya. I-tap ulit para burahin.">Choose how deep the visit went, then tap a province. Tap it again to clear it.</p>
+      <div class="levels" role="group" aria-label="Level">
+        <button type="button" data-lv="1" aria-pressed="false"><i></i><span data-fil="Dumaan">Passed through</span></button>
+        <button type="button" data-lv="2" aria-pressed="true"><i></i><span data-fil="Bumisita">Visited</span></button>
+        <button type="button" data-lv="3" aria-pressed="false"><i></i><span data-fil="Nag-stay">Stayed</span></button>
+        <button type="button" data-lv="4" aria-pressed="false"><i></i><span data-fil="Tumira">Lived</span></button>
+      </div>
+      <form id="find">
+        <label for="prov" data-fil="O i-type ang probinsya">Or type a province</label>
+        <span><input id="prov" list="provs" autocomplete="off" placeholder="Batanes"><button class="btn small" data-fil="Markahan">Mark</button></span>
+        <datalist id="provs"></datalist>
+      </form>
+      <div class="score">
+        <svg class="sun" id="score-sun" viewBox="-104 -104 208 208" role="img" aria-label="One sun ray per province"></svg>
+        <div>
+          <p class="last" id="last" aria-live="polite"></p>
+          <p class="isl"><span>Luzon <b id="gL"></b></span><span>Visayas <b id="gV"></b></span><span>Mindanao <b id="gM"></b></span></p>
+          <button type="button" class="link" id="reset" hidden data-fil="Magsimula ulit">Start over</button>
+        </div>
+      </div>
+    </div>
+    <div class="phmap"><svg id="ph" viewBox="0 0 356 588" role="img" aria-label="Map of the 82 provinces of the Philippines"></svg><p id="tip" hidden></p></div>
+  </div>
 </section>
-<section>
-<h2>Common questions</h2>
-<h3>How do I mark a province?</h3>
-<p>Open Map or Places, tap a province and choose Passed through, Visited, Stayed or Lived.</p>
-<h3>Can the app fill in my trips from photos?</h3>
-<p>Yes. Tap the camera on the Map and pick photos. The app reads their dates and places on your phone and suggests trips for you to check before saving.</p>
-<h3>How do I move to a new phone?</h3>
-<p>Open Settings, then Your data, then "Export a backup". On the new phone, open the same page and choose "Restore from a backup". Restoring replaces what is in the app there.</p>
-<h3>Does it sync between phones?</h3>
-<p>No. Each phone keeps its own data.</p>
-<h3>Does it need the internet?</h3>
-<p>No. The map, the places and the province guides are all in the app.</p>
-<h3>Why does Metro Manila not count toward the 82?</h3>
-<p>It has no provinces. Its 16 cities and Pateros have their own stamps and their own count.</p>
-<h3>How do I delete my data?</h3>
-<p>Open Settings, then Your data, then "Delete all my data". This cannot be undone.</p>
+
+<section class="fly" id="fly">
+  <div class="stage">
+    <canvas id="sky" role="img" aria-label="The Philippines seen from above, with a landmark in every province"></canvas>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="over">
+      <h2 data-fil="Tanawin ang Pilipinas mula sa itaas">See the Philippines from above</h2>
+      <p data-fil="Itagilid ang mapa sa app at may landmark ang bawat probinsya. Mag-scroll para lumipad mula Batanes hanggang Tawi-Tawi.">Tilt the map in the app and every province has its landmark. Scroll to fly from Batanes to Tawi-Tawi.</p>
+    </div>
+    <p class="hud"><b id="hud-n"></b><span id="hud-p"></span></p>
+    <div class="jump" role="group" aria-label="Luzon, Visayas, Mindanao"><button type="button" data-t=".18">Luzon</button><button type="button" data-t=".6">Visayas</button><button type="button" data-t=".82">Mindanao</button></div>
+  </div>
 </section>
-<p class="muted"><a href="privacy.html">Privacy policy</a> · Province borders: PSA and NAMRIA, via OCHA HDX (CC BY-IGO)</p>
+
+<section class="stamps" id="stamps">
+  <i class="wave edge" aria-hidden="true"></i>
+  <div class="wrap"><h2 data-fil="May selyo ang bawat probinsya">A stamp for every province</h2>
+  <p data-fil="Tarsier para sa Bohol, durian para sa Davao, parola para sa Batanes. May tatak kapag napuntahan mo na.">A tarsier for Bohol, a durian for Davao, a lighthouse for Batanes. Each one gets its postmark when you visit.</p></div>
+  <div class="rows" aria-hidden="true"></div>
+</section>
+
+<section class="app" id="app">
+  <i class="wave edge" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="feat">
+      <div class="deco" data-p=".28" data-art="VIGAN" aria-hidden="true"></div>
+      <div class="phone" data-p="-.07"><img data-shot="01-home" src="assets/01-home-en.jpg" alt="The Lakbay 82 home screen: a sun with one ray per province and the jeepney Biyahe Meter" width="640" height="1274" loading="lazy"></div>
+      <div class="txt" data-p=".04"><h2 data-fil="Sakay na sa Biyahe Meter">Ride the Biyahe Meter</h2>
+      <p data-fil="May sinag ang araw para sa bawat probinsya. Umaandar ang jeepney habang dumarami ang napuntahan mo, at makikita mo ang usad mo sa bawat rehiyon.">The sun has one ray per province. The jeepney moves as you visit more, and you can follow your progress region by region.</p></div>
+    </div>
+    <div class="feat flip">
+      <div class="deco" data-p=".28" data-art="BATANES_HOUSES" aria-hidden="true"></div>
+      <div class="phone" data-p="-.07"><img data-shot="04-guide" src="assets/04-guide-en.jpg" alt="The guide page for Batanes, with what it is known for" width="640" height="1274" loading="lazy"></div>
+      <div class="txt" data-p=".04"><h2 data-fil="Hanapin ang susunod mong biyahe">Find your next biyahe</h2>
+      <p data-fil="May maikling gabay sa bawat probinsya: kilala sa ano, pagkain at pista. Nasa app na lahat, kaya gumagana kahit walang signal.">Every province has a short guide: what it is known for, its food and its festivals. It is all in the app, so it works with no signal.</p></div>
+    </div>
+    <div class="feat">
+      <div class="deco" data-p=".28" data-art="CLOUD9" aria-hidden="true"></div>
+      <div class="phone" data-p="-.07"><img data-shot="05-story" src="assets/05-story-en.jpg" alt="A story card about a Siargao weekend, ready to share" width="640" height="1274" loading="lazy"></div>
+      <div class="txt" data-p=".04"><h2 data-fil="Itago ang kwento">Keep the kwento</h2>
+      <p data-fil="Pumili ng mga litrato at magmumungkahi ang app ng mga biyahe, gamit ang petsa at lugar ng mga ito. Magsulat ng kwento, tapos gawin itong card.">Pick photos and the app suggests the trips, using their dates and places. Write the story, then turn it into a card.</p></div>
+    </div>
+    <div class="feat flip">
+      <div class="deco" data-p=".28" data-art="LANTERN" aria-hidden="true"></div>
+      <div class="phone" data-p="-.07"><img data-shot="06-share" src="assets/06-share-en.jpg" alt="Share cards: map, sun, passport page and Year in Biyahe" width="640" height="1274" loading="lazy"></div>
+      <div class="txt" data-p=".04"><h2 data-fil="Ipakita ang mapa mo">Show off your map</h2>
+      <p data-fil="Mga card ng mapa, araw at pasaporte, pati ang Year in Biyahe mo. Kasya sa stories at sa feed.">Map, sun and passport cards, plus your Year in Biyahe. Sized for stories and for the feed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="priv" id="private">
+  <i class="wave edge" aria-hidden="true"></i>
+  <h2><span data-x="-.22" data-fil="Walang account.">No account.</span> <span data-x=".22" data-fil="Walang ads.">No ads.</span> <span data-x="-.22" data-fil="Walang tracking.">No tracking.</span></h2>
+  <div class="wrap"><p data-fil="Nasa phone mo lang ang mapa, mga kwento at litrato mo. Gumagana ang app kahit walang internet, may opsyonal na app lock, at sa iyo ang backup file. &lt;a href='privacy.html'&gt;Basahin ang privacy policy&lt;/a&gt;">Your map, stories and photos stay on your phone. The app works offline, has an optional app lock, and the backup file is yours. <a href="privacy.html">Read the privacy policy</a></p></div>
+</section>
+
+<section class="help" id="help">
+  <i class="wave edge" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 data-fil="Tulong at mga tanong">Help and questions</h2>
+    <div class="faq">
+      <details open><summary data-fil="Kailan ito lalabas?">When is it coming out?</summary><p data-fil="Malapit na, sa iPhone at Android. Hinihintay pa namin ang pag-apruba, kaya wala pang petsa.">Soon, on iPhone and Android. We are still waiting for approval, so there is no date yet.</p></details>
+      <details><summary data-fil="Paano magmarka ng probinsya?">How do I mark a province?</summary><p data-fil="Buksan ang Mapa o Mga Lugar, mag-tap ng probinsya at piliin ang Dumaan, Bumisita, Nag-stay o Tumira.">Open Map or Places, tap a province and choose Passed through, Visited, Stayed or Lived.</p></details>
+      <details><summary data-fil="Mapupunan ba ng app ang mga biyahe ko mula sa mga litrato?">Can the app fill in my trips from photos?</summary><p data-fil="Oo. I-tap ang camera sa Mapa at pumili ng mga litrato. Sa phone mo binabasa ng app ang petsa at lugar ng mga ito, at magmumungkahi ito ng mga biyaheng titingnan mo bago i-save.">Yes. Tap the camera on the Map and pick photos. The app reads their dates and places on your phone and suggests trips for you to check before saving.</p></details>
+      <details><summary data-fil="Paano lumipat sa bagong phone?">How do I move to a new phone?</summary><p data-fil="Buksan ang Settings, tapos ang page ng data mo, at mag-export ng backup. Sa bagong phone, buksan ang parehong page at i-restore ang backup. Papalitan nito ang laman ng app doon.">Open Settings, then Your data, then "Export a backup". On the new phone, open the same page and choose "Restore from a backup". Restoring replaces what is in the app there.</p></details>
+      <details><summary data-fil="Nagsi-sync ba ito sa ibang phone?">Does it sync between phones?</summary><p data-fil="Hindi. May sariling data ang bawat phone.">No. Each phone keeps its own data.</p></details>
+      <details><summary data-fil="Kailangan ba ng internet?">Does it need the internet?</summary><p data-fil="Hindi. Nasa app na ang mapa, mga lugar at gabay sa probinsya.">No. The map, the places and the province guides are all in the app.</p></details>
+      <details><summary data-fil="Bakit hindi kasama ang Metro Manila sa 82?">Why does Metro Manila not count toward the 82?</summary><p data-fil="Wala itong probinsya. May sariling selyo at bilang ang 16 na lungsod nito at ang Pateros.">It has no provinces. Its 16 cities and Pateros have their own stamps and their own count.</p></details>
+      <details><summary data-fil="Paano burahin ang data ko?">How do I delete my data?</summary><p data-fil="Buksan ang Settings, tapos ang page ng data mo, at piliin ang pagbura ng lahat ng data. Hindi na ito maibabalik.">Open Settings, then Your data, then "Delete all my data". This cannot be undone.</p></details>
+    </div>
+    <p class="contact"><span data-fil="May tanong, problema o maling impormasyon tungkol sa probinsya mo? Sumulat sa Ingles o Filipino.">Questions, problems or a wrong fact about your province? Write in English or Filipino.</span> <a href="mailto:kristoper.dev@gmail.com">kristoper.dev@gmail.com</a></p>
+  </div>
+</section>
+
+<section class="night" id="soon">
+  <i class="wave edge" aria-hidden="true"></i>
+  <div class="stars" data-p=".3" aria-hidden="true"></div>
+  <div class="parols" data-p=".16" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Tara, biyahe na!</h2>
+    <p data-fil="Malapit na ang Lakbay 82 sa iPhone at Android, nang libre. Mag-email at sasabihan ka namin kapag lumabas na.">Lakbay 82 is coming soon to iPhone and Android, for free. Send an email and we will tell you when it is out.</p>
+    <p><a class="btn" id="notify" href="mailto:kristoper.dev@gmail.com?subject=Tell%20me%20when%20Lakbay%2082%20is%20out" data-fil="Sabihan ako kapag lumabas na">Tell me when it is out</a></p>
+  </div>
+  <div class="town" aria-hidden="true"></div>
+</section>
 </main>
+
+<footer><div class="wrap">
+  <span>Lakbay 82</span>
+  <a href="privacy.html" data-fil="Patakaran sa privacy">Privacy policy</a>
+  <a href="mailto:kristoper.dev@gmail.com" data-fil="Makipag-ugnayan">Contact</a>
+  <small>Province borders: PSA and NAMRIA, via OCHA HDX (CC BY-IGO)</small>
+</div></footer>
+
+<div class="road" aria-hidden="true"><svg id="jeep" viewBox="0 0 72 39"></svg></div>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

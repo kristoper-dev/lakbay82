@@ -18,6 +18,7 @@ section{overflow-x:clip}
 .skip{position:fixed;left:12px;top:-60px;z-index:99;background:#fff;padding:10px 16px;border-radius:12px}.skip:focus{top:12px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--fiesta);color:#fff;font:400 20px/1 Lilita,system-ui;text-decoration:none;box-shadow:0 5px 0 #8f1326;transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #8f1326}.btn:active{transform:translateY(5px);box-shadow:none}
+.btn .store{width:26px;height:26px;flex:none;margin:0 10px 0 -4px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .btn.small{min-height:46px;padding:0 20px;font-size:18px;background:var(--mango);color:var(--ink);box-shadow:none}
 .wave{position:absolute;left:0;right:0;height:30px;background:var(--c,var(--lagoon));-webkit-mask:var(--wave) repeat-x 50% 0;mask:var(--wave) repeat-x 50% 0;pointer-events:none}
 .edge{top:-29px;z-index:3}
